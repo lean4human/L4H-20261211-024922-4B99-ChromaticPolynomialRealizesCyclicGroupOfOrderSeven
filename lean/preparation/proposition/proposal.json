@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a finite simple graph $G$",
+      "id": "finite-simple-graph",
+      "lean_fragment": "∃ (n : ℕ) (G : SimpleGraph (Fin n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The chromatic polynomial $P_G \\in \\mathbb{Z}[X]$ is characterized by the property that for every positive integer $q$, the value $P_G(q)$ counts the proper colorings $V(G) \\to \\{1,\\ldots,q\\}$.",
+      "id": "chromatic-counting-characterization",
+      "lean_fragment": "(p : Polynomial ℚ),\n    (∀ q : ℕ, 0 < q →\n      p.eval (q : ℚ) =\n        (Nat.card { coloring : Fin n → Fin q //\n          ∀ v w, G.Adj v w → coloring v ≠ coloring w } : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A coloring is proper if adjacent vertices have different colors.",
+      "id": "proper-coloring",
+      "lean_fragment": "∀ v w, G.Adj v w → coloring v ≠ coloring w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The group $\\operatorname{Gal}_{\\mathbb{Q}}(P_G)$ is the automorphism group over $\\mathbb{Q}$ of the splitting field of $P_G$.",
+      "id": "rational-splitting-field",
+      "lean_fragment": "p.Gal",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that $\\operatorname{Gal}_{\\mathbb{Q}}(P_G) \\cong C_7$, where $P_G$ is the chromatic polynomial of $G$ and $C_7$ is the cyclic group of order seven?",
+      "id": "cyclic-order-seven",
+      "lean_fragment": "Nat.card p.Gal = 7 ∧ IsCyclic p.Gal",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3d2c7c89bb7be0949815d532f132fe7164c8f000",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target formalizes the order-seven existence question by counting proper colorings of a finite simple graph and specifying the group of its chromatic polynomial over the rational field.",
+      "credit": "Kerri Morgan posed the question for odd cyclic orders starting at five in Problem 2 of her 2012 journal article, on printed page 295. José Luis Cosme-Álvarez and Adrián Zenteno report Gilmore’s order-five realization and identify the order-seven chromatic case in Table 1 and the following paragraph on page 17 of their 2026 preprint.",
+      "motivation": "The chromatic inverse Galois problem asks which groups arise from the splitting fields of chromatic polynomials. The 2026 comparison identifies the cyclic group of order seven as an open case.",
+      "statement": "Does there exist a finite simple graph $G$ such that $\\operatorname{Gal}_{\\mathbb{Q}}(P_G) \\cong C_7$, where $P_G$ is the chromatic polynomial of $G$ and $C_7$ is the cyclic group of order seven?",
+      "title": "Can a chromatic polynomial have a cyclic Galois group of order seven?"
+    },
+    "zh": {
+      "contribution": "冻结命题通过有限简单图的恰当着色数确定整个色多项式，并询问它的分裂域在有理数域上的自同构群能否成为七阶循环群。",
+      "credit": "Kerri Morgan 在二〇一二年期刊版印刷页二百九十五的问题二中提出从五开始的奇数阶循环群问题。José Luis Cosme-Álvarez 和 Adrián Zenteno 报告了 Gilmore 的五阶实现，并在二〇二六年预印本第十七页的表一和表后第一段单列七阶的色多项式情形。",
+      "motivation": "色多项式的逆伽罗瓦问题研究哪些群能作为图的色多项式分裂域的伽罗瓦群。二〇二六年预印本把七阶循环群列为待解决的色实现情形。",
+      "statement": "是否存在一个有限简单图 $G$，使得 $\\operatorname{Gal}_{\\mathbb{Q}}(P_G) \\cong C_7$？这里 $P_G$ 是 $G$ 的色多项式，$C_7$ 是七阶循环群。",
+      "title": "色多项式的伽罗瓦群能否为七阶循环群？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-024922-4B99-ChromaticPolynomialRealizesCyclicGroupOfOrderSeven",
+  "review_scope": {
+    "boundary_cases": "The characterization quantifies over positive color counts. An empty graph has a constant-one chromatic polynomial and a trivial splitting-field group. A graph with an edge may have zero proper colorings for a positive number of colors.",
+    "correspondence": {
+      "conclusion": "There exists such a graph whose entire chromatic polynomial has a splitting-field Galois group over the rational field isomorphic to the cyclic group of order seven.",
+      "correspondence": "Bijections of vertices and color labels preserve the coloring counts. The count at infinitely many distinct rational inputs identifies the rational image of the integer chromatic polynomial. The group cardinality and cyclicity express the requested isomorphism.",
+      "definitions": "Morgan’s Section 2 defines the Galois group over the rationals. Sections 2 and 3 of the preprint give the splitting-field definition and characterize the chromatic polynomial by the proper coloring counts.",
+      "hypotheses": "The graph is finite and simple. The evaluation identity counts proper colorings for every positive integer number of available colors.",
+      "reviewer": "site-review-LDt57h19g6gXB4I4vwG3So96ba8lyB6216pZbU7yTxI",
+      "scope": "The group order is fixed to seven, the instance isolated in the 2026 comparison. Proposition 3.1 gives an equivalent connected chromatic realization for a group that occurs. The target asserts existence and allows a proof or a disproof of that assertion.",
+      "source_statement": "Kerri Morgan’s 2012 journal Problem 2 on printed page 295 asks for chromatic realizations at odd cyclic orders starting at five. Section 6, Table 1 and the paragraph that follows in the 2026 preprint explicitly single out order seven."
+    },
+    "dependencies": "The correspondence uses finite relabeling, existence and uniqueness of the chromatic polynomial after embedding into the rationals, the splitting-field definition and classification of a finite cyclic group by its order.",
+    "domains": "The vertex set and color labels are indexed by natural numbers in finite sets. The chromatic polynomial is taken over the rational field for evaluations and its splitting-field automorphism group.",
+    "nonvacuity": "The existential graph and polynomial must meet the coloring identity and the group condition simultaneously. The evaluation identity determines the entire polynomial of every candidate graph.",
+    "preparer": "site-publication-3d2c7c89bb7be0949815d532f132fe7164c8f000",
+    "reviewer": "site-review-LDt57h19g6gXB4I4vwG3So96ba8lyB6216pZbU7yTxI",
+    "source_sha256": "a9950fcb6362c97c876a29ecdbc2fd5a925c0e20bdf089282e25bdc9f5dc86af",
+    "target_digest": "f53be82bfdb99fa913b90d5e1ecc0be52cfaa11e800a126ded69059ee6fbada6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kerri Morgan"
+    ],
+    "locator": "Kerri Morgan, Galois groups of chromatic polynomials (2012), Section 6, Problem 2, printed page 295 (PDF page 15), order-seven instance. See also Section 6, Table 1 and the following paragraph, page 17 of Cosme-Álvarez and Zenteno’s 2026 preprint.",
+    "path": "README.md",
+    "prior_credit": "Kerri Morgan posed the question for odd cyclic orders starting at five. José Luis Cosme-Álvarez and Adrián Zenteno report a realization at order five due to Gilmore and identify order seven separately in the chromatic comparison.",
+    "revision": "3d2c7c89bb7be0949815d532f132fe7164c8f000",
+    "sha256": "a9950fcb6362c97c876a29ecdbc2fd5a925c0e20bdf089282e25bdc9f5dc86af"
+  },
+  "source_digest": "a9950fcb6362c97c876a29ecdbc2fd5a925c0e20bdf089282e25bdc9f5dc86af",
+  "sources": {
+    "README.md": {
+      "sha256": "a9950fcb6362c97c876a29ecdbc2fd5a925c0e20bdf089282e25bdc9f5dc86af"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (p : Polynomial ℚ),\n    (∀ q : ℕ, 0 < q →\n      p.eval (q : ℚ) =\n        (Nat.card { coloring : Fin n → Fin q //\n          ∀ v w, G.Adj v w → coloring v ≠ coloring w } : ℚ)) ∧\n    Nat.card p.Gal = 7 ∧ IsCyclic p.Gal\n",
+    "state": "preparing",
+    "target_digest": "f53be82bfdb99fa913b90d5e1ecc0be52cfaa11e800a126ded69059ee6fbada6"
+  },
+  "target_id": "proposition"
+}

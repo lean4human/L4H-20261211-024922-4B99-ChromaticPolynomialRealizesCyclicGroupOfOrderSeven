@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero-vertex graph lies in the finite graph domain. Its polynomial is the constant one and its group is trivial.",
+      "clause": "finite-simple-graph",
+      "conclusion": "The chosen graph supplies the vertices and adjacency for all coloring counts and therefore determines the polynomial whose group is tested.",
+      "definitions": "Every finite vertex set can be relabeled bijectively by the corresponding initial segment of the natural numbers.",
+      "dependencies": "Relabeling a finite graph along a vertex bijection preserves adjacency and induces a bijection of its proper colorings.",
+      "hypotheses": "The Lean graph type imposes symmetric and irreflexive adjacency, matching the finite simple graph in the preprint.",
+      "nonvacuity": "The graph must witness the group realization through its own coloring counts, so its selection is coupled to the final group condition.",
+      "quantifiers": "The existential quantifiers choose a natural vertex count and a simple graph on that many vertices.",
+      "scope_and_credit": "Morgan asks for a realizing graph in Problem 2. The preprint defines finite simple graphs on page 6 and identifies the order-seven instance on page 17.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero colors lie outside the defining evaluations. The number of proper colorings can be zero for a positive color count.",
+      "clause": "chromatic-counting-characterization",
+      "conclusion": "For every admissible color count, the evaluation equals the rational cast of the cardinality of the set of proper colorings.",
+      "definitions": "The integer chromatic polynomial embeds into rational polynomials. Its values at infinitely many distinct rationals determine it uniquely there.",
+      "dependencies": "The comparison uses the existence of the integer chromatic polynomial, the integer embedding into the rationals and the finite root bound for a nonzero polynomial.",
+      "hypotheses": "The positivity guard is the domain in the published counting definition. The count is finite because it is a subtype of functions between finite sets.",
+      "nonvacuity": "The infinite set of distinct evaluation inputs forces the rational image of the chromatic polynomial and determines its splitting field.",
+      "quantifiers": "A single polynomial is chosen once with the graph. Its evaluation identity holds for every positive natural number of available colors.",
+      "scope_and_credit": "Section 3, page 6, states the positive-integer proper coloring count characterization. Morgan’s Section 2 states that the chromatic polynomial has integer coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The adjacency condition is vacuous for edgeless graphs. A graph with an edge has zero proper colorings with one available color.",
+      "clause": "proper-coloring",
+      "conclusion": "The subtype whose cardinality appears in the evaluation consists of exactly the proper colorings.",
+      "definitions": "Each coloring is a function from the vertex set to the set of available color labels. Properness means distinct values at adjacent vertices.",
+      "dependencies": "A bijection between the published color labels and the finite Lean color type transports each valid coloring bijectively.",
+      "hypotheses": "An inequality is required whenever the adjacency relation holds. A coloring may use any subset of the available color labels.",
+      "nonvacuity": "An edge eliminates every coloring that gives its endpoints the same label, making the count depend on adjacency.",
+      "quantifiers": "For each admissible color count, the adjacency implication is imposed on every pair of vertices of the chosen graph.",
+      "scope_and_credit": "The definition on preprint page 6 requires different colors at adjacent vertices and describes colorings as maps from vertices to available labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated roots add no generators. A polynomial that splits over the rational field has the trivial splitting-field group.",
+      "clause": "rational-splitting-field",
+      "conclusion": "The group in both final conjuncts is the automorphism group over the rationals of the splitting field of the entire chromatic polynomial.",
+      "definitions": "The polynomial Galois group consists of algebra automorphisms of the splitting field over the coefficient field, which here is the rational field.",
+      "dependencies": "The frozen target uses the Mathlib polynomial Galois group with the rational coefficient field and the polynomial fixed by the evaluation identity.",
+      "hypotheses": "The polynomial binder fixes rational coefficients, and the counting condition identifies the polynomial to which the group operation is applied.",
+      "nonvacuity": "The coloring identity determines the polynomial and thus the splitting field in the group condition for each candidate graph.",
+      "quantifiers": "The polynomial chosen in the existence statement determines a single splitting field and its base-field automorphism group.",
+      "scope_and_credit": "Morgan’s Section 2 and the preprint’s Section 2 both identify the Galois group using the whole polynomial and the rational base field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exact positive cardinality excludes the zero value used by natural cardinality for an infinite type and excludes the trivial group of order one.",
+      "clause": "cyclic-order-seven",
+      "conclusion": "An exact group cardinality of seven and cyclicity together express precisely the isomorphism to the cyclic group of order seven.",
+      "definitions": "A finite cyclic group is determined up to isomorphism by its order. An isomorphism to the cyclic group of order seven gives both conditions.",
+      "dependencies": "The interpretation uses natural cardinality, the notion of cyclic group and the splitting-field group identified by the preceding clauses.",
+      "hypotheses": "The group is taken over the rational field for the whole chromatic polynomial. The chromatic entry at order seven in Table 1 has no conditional premise.",
+      "nonvacuity": "A witness must produce this group from the entire chromatic polynomial of a finite simple graph. The empty graph gives the trivial group.",
+      "quantifiers": "Both final conditions concern the same Galois group of the polynomial attached to the existentially chosen graph.",
+      "scope_and_credit": "Problem 2 in Morgan’s 2012 journal article covers order seven. The 2026 preprint separately identifies this chromatic instance on page 17 after noting the realization at order five.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1166968e0196094d3fd29e71efb704aaf815f1e106bfb53d8e01a5956b1b64c9",
+  "repository": "lean4human/L4H-20261211-024922-4B99-ChromaticPolynomialRealizesCyclicGroupOfOrderSeven",
+  "reviewer_operation": "site-review-LDt57h19g6gXB4I4vwG3So96ba8lyB6216pZbU7yTxI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Morgan’s 2012 journal Problem 2 on printed page 295 asks about odd cyclic orders starting at five. The 2026 preprint reports a realization at order five, describes the remaining odd orders above five and identifies order seven separately in the chromatic column of Table 1 and the paragraph that follows. The freeze retains the order-seven existence assertion. The finite simple graph, proper colorings for every positive integer, unique rational image of the integer chromatic polynomial, splitting field over the rationals and the exact cyclic group of order seven account for the full selected instance. Proposition 3.1 supplies the equivalent connected formulation. The target permits any finite vertex count, and a zero-vertex graph has a trivial group.",
+  "source_digest": "a9950fcb6362c97c876a29ecdbc2fd5a925c0e20bdf089282e25bdc9f5dc86af",
+  "target_id": "proposition"
+}
