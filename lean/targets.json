@@ -26,13 +26,13 @@
       },
       "source": {
         "authors": [
-          "K. Morgan"
+          "Kerri Morgan"
         ],
-        "locator": "Morgan’s Problem 2, order-seven case as identified on page 17 in Section 6, Table 1 and the paragraph following the table, of Cosme-Álvarez and Zenteno’s paper.",
+        "locator": "Kerri Morgan, Galois groups of chromatic polynomials (2012), Section 6, Problem 2, printed page 295 (PDF page 15), order-seven instance. See also Section 6, Table 1 and the following paragraph, page 17 of Cosme-Álvarez and Zenteno’s 2026 preprint.",
         "path": "README.md",
-        "prior_credit": "K. Morgan posed the broader question. José Luis Cosme-Álvarez and Adrián Zenteno singled out the order-seven case in their comparison of chromatic and domination polynomials.",
-        "revision": "9edad62f0621b8368fce7d6eb8ff9056d48e8fbb",
-        "sha256": "198d27641eff2aca122d97451f3efe9af089b5e4582013e53c5396e1b363fedc"
+        "prior_credit": "Kerri Morgan posed the question for odd cyclic orders starting at five. José Luis Cosme-Álvarez and Adrián Zenteno report a realization at order five due to Gilmore and identify order seven separately in the chromatic comparison.",
+        "revision": "3d2c7c89bb7be0949815d532f132fe7164c8f000",
+        "sha256": "a9950fcb6362c97c876a29ecdbc2fd5a925c0e20bdf089282e25bdc9f5dc86af"
       },
       "state": "preparing",
       "target_digest": "f53be82bfdb99fa913b90d5e1ecc0be52cfaa11e800a126ded69059ee6fbada6"
