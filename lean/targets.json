@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-024922-4B99-ChromaticPolynomialRealizesCyclicGroupOfOrderSeven",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite simple graph $G$ such that $\\operatorname{Gal}_{\\mathbb{Q}}(P_G) \\cong C_7$, where $P_G$ is the chromatic polynomial of $G$ and $C_7$ is the cyclic group of order seven?",
+          "title": "Can a chromatic polynomial have a cyclic Galois group of order seven?",
+          "value": "This case asks whether the first unresolved odd cyclic order in the cited comparison can occur as the Galois group of a graph’s chromatic polynomial."
+        },
+        "zh": {
+          "statement": "是否存在一个有限简单图 $G$，使得 $\\operatorname{Gal}_{\\mathbb{Q}}(P_G) \\cong C_7$？这里 $P_G$ 是 $G$ 的色多项式，$C_7$ 是七阶循环群。",
+          "title": "色多项式的伽罗瓦群能否为七阶循环群？",
+          "value": "本题考察该文比较中最小的未决奇数阶循环群能否由图的色多项式实现为伽罗瓦群。"
+        }
+      },
+      "source": {
+        "authors": [
+          "K. Morgan"
+        ],
+        "locator": "Morgan’s Problem 2, order-seven case as identified on page 17 in Section 6, Table 1 and the paragraph following the table, of Cosme-Álvarez and Zenteno’s paper.",
+        "path": "README.md",
+        "prior_credit": "K. Morgan posed the broader question. José Luis Cosme-Álvarez and Adrián Zenteno singled out the order-seven case in their comparison of chromatic and domination polynomials.",
+        "revision": "9edad62f0621b8368fce7d6eb8ff9056d48e8fbb",
+        "sha256": "198d27641eff2aca122d97451f3efe9af089b5e4582013e53c5396e1b363fedc"
+      },
+      "state": "preparing",
+      "target_digest": "f53be82bfdb99fa913b90d5e1ecc0be52cfaa11e800a126ded69059ee6fbada6"
+    }
+  }
 }
